@@ -1,0 +1,158 @@
+{
+  "generated": "2026-12-20T20:00:33.578743+00:00",
+  "target": "http://127.0.0.1:8000",
+  "passed": 30,
+  "total": 30,
+  "checks": [
+    {
+      "control": "login issues a Bearer JWT",
+      "pass": true,
+      "detail": "eyJhbGciOiJIUzI1"
+    },
+    {
+      "control": "tampered JWT rejected (401)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "no-token request rejected (401)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "token in query string rejected (400)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "login does not enumerate users",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "leaderboard leaks no secrets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "profile exposes no password/card_number",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "privilege fields rejected on profile update (400)",
+      "pass": true,
+      "detail": "{\"error\":\"unexpected fields\",\"fields\":[\"is_admin\",\"role\"]}\n"
+    },
+    {
+      "control": "bob is still not admin",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "mass-assignment at registration rejected (400)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "private class blocked (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "premium plan paywalled (402)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "draft plan hidden (404)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "delete others' workout blocked (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "coach roster function blocked for member (403)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "reset response is generic (no code leaked)",
+      "pass": true,
+      "detail": "{'message': 'if that account exists, a reset link has been sent'}"
+    },
+    {
+      "control": "reset-verify rejects a guessed token (400)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "HSTS present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "X-Content-Type-Options nosniff",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "CSP present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "Cache-Control no-store",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "no wildcard CORS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "no X-Powered-By banner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "errors are generic (no traceback/SQL)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "owner reads own draft plan (owner path, 200)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "premium member reads premium plan (200)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "coach edits own class roster (200)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "member logs a valid workout (201)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "control": "spoofed X-Forwarded-For does NOT bypass the limiter",
+      "pass": true,
+      "detail": "codes=[429, 429, 429, 429, 429, 429, 429, 429]"
+    },
+    {
+      "control": "password-reset is throttled",
+      "pass": true,
+      "detail": "codes=[200, 200, 429, 429, 429, 429]"
+    }
+  ]
+}

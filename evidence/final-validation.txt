@@ -1,0 +1,68 @@
+### Week 12 final validation scan ###
+Target: hardened FitTrack API served by gunicorn (production WSGI).
+Date: Sun Dec 20 20:01:16 UTC 2026
+
+## 1. Application security headers (authenticated API response)
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Cache-Control: no-store
+Pragma: no-cache
+
+## 2. Note on the Server banner
+gunicorn sets 'Server: gunicorn' at the WSGI layer (below Flask). In the
+deployed stack the api container is NOT published; nginx is the only ingress
+and strips it with 'proxy_hide_header Server;' + 'server_tokens off'.
+
+## 3. Full hardening regression suite (replays FT-001..FT-015 over the
+   gunicorn-served API; 30/30 controls verified)
+
+== Authentication / JWT ==
+  [PASS] login issues a Bearer JWT  
+  [PASS] tampered JWT rejected (401)  
+  [PASS] no-token request rejected (401)  
+  [PASS] token in query string rejected (400)  
+  [PASS] login does not enumerate users  
+
+== FT-001 excessive data exposure ==
+  [PASS] leaderboard leaks no secrets  
+  [PASS] profile exposes no password/card_number  
+
+== FT-002/011 mass assignment ==
+  [PASS] privilege fields rejected on profile update (400)  
+  [PASS] bob is still not admin  
+  [PASS] mass-assignment at registration rejected (400)  
+
+== FT-004..007 object/function authorization ==
+  [PASS] private class blocked (403)  
+  [PASS] premium plan paywalled (402)  
+  [PASS] draft plan hidden (404)  
+  [PASS] delete others' workout blocked (403)  
+  [PASS] coach roster function blocked for member (403)  
+
+== FT-003 reset token quality ==
+  [PASS] reset response is generic (no code leaked)  
+  [PASS] reset-verify rejects a guessed token (400)  
+
+== FT-013/014/015 misconfiguration ==
+  [PASS] HSTS present  
+  [PASS] X-Content-Type-Options nosniff  
+  [PASS] CSP present  
+  [PASS] Cache-Control no-store  
+  [PASS] no wildcard CORS  
+  [PASS] no X-Powered-By banner  
+  [PASS] errors are generic (no traceback/SQL)  
+
+== legitimate use still works ==
+  [PASS] owner reads own draft plan (owner path, 200)  
+  [PASS] premium member reads premium plan (200)  
+  [PASS] coach edits own class roster (200)  
+  [PASS] member logs a valid workout (201)  
+
+== FT-008/009 rate limiting & lockout ==
+  [PASS] spoofed X-Forwarded-For does NOT bypass the limiter  
+  [PASS] password-reset is throttled  
+
+[=] 30/30 controls verified. Evidence -> evidence/hardening_results.json
