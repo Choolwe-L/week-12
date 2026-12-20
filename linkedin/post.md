@@ -19,3 +19,10 @@ Biggest lesson of the whole project: **authorization is the hard part.** Authent
 Grateful for a project that walked the full API security lifecycle: assess → report → harden → deploy. 🙏
 
 #CyberSecurity #APISecurity #Docker #DevSecOps #CloudSecurity #OWASP #Nginx #SecureDeployment
+
+---
+
+## Explainer video
+`FitTrack-12-week-explainer.mp4` — an ~80-second plain-language motion graphic
+walking through the whole project, Week 1 to 12 (target → foundations →
+findings → automation → report → hardening → secure deployment → result).
